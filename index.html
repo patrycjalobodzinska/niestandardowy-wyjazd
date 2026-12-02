@@ -388,6 +388,15 @@ img{max-width:100%;display:block}
 .rk-n{color:var(--mute);width:28px}
 .rk-od{font:800 16px/1.2 var(--display);white-space:nowrap}
 .rk tbody tr:nth-child(-n+5) .rk-od{color:var(--r-top)}
+.cta-2{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 2px var(--fg);margin-left:6px}.cta-2::after{content:"↓"}
+
+/* przycisk do góry */
+.totop{position:fixed;z-index:30;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));
+ width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;background:var(--fg);color:var(--bg);font:700 20px/1 var(--body);
+ box-shadow:0 6px 18px rgb(0 0 0/.25);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s}
+.totop.show{opacity:.92;transform:none;pointer-events:auto}
+.totop:hover{opacity:1}
+@media (min-width:901px){.totop{width:50px;height:50px}}
 </style></head><body>
 
 <header class="cover"><div class="wrap cover-in">
@@ -400,7 +409,7 @@ img{max-width:100%;display:block}
    <div><b>168</b><span>przystanków na trasach</span></div>
    <div><b>od 4</b><span>tys. zł na osobę</span></div>
   </div>
-  <a class="cta" href="#wybor">Znajdź kierunek na swój miesiąc</a>
+  <a class="cta" href="#wybor">Znajdź kierunek na swój miesiąc</a> <a class="cta cta-2" href="#ranking">Od najtańszego</a>
  </div>
  <div class="collage"><a class="cl cl0" href="#namibia" style="--acc:var(--pink)"><img src="zdjecia2/deadvlei-2.jpg" alt="Namibia"><span>Namibia</span></a><a class="cl cl1" href="#madagaskar" style="--acc:var(--purple)"><img src="zdjecia/avenue-of-the-baobabs-1.jpg" alt="Madagaskar"><span>Madagaskar</span></a><a class="cl cl2" href="#kanada" style="--acc:var(--orange)"><img src="kandydaci/086-2.jpg" alt="Kanada Zachodnia"><span>Kanada Zachodnia</span></a><a class="cl cl3" href="#reunion" style="--acc:var(--orange)"><img src="zdjecia/cirque-de-cilaos-1.jpg" alt="Reunion"><span>Reunion</span></a><a class="cl cl4" href="#indonezja" style="--acc:var(--coral)"><img src="zdjecia/padar-island-2.jpg" alt="Indonezja"><span>Indonezja</span></a><a class="cl cl5" href="#owcze" style="--acc:var(--green)"><img src="zdjecia/molafossur-1.jpg" alt="Wyspy Owcze"><span>Wyspy Owcze</span></a><a class="cl cl6" href="#ameryka-pld" style="--acc:var(--pink)"><img src="zdjecia/machu-picchu-2.jpg" alt="Ameryka Południowa"><span>Ameryka Południowa</span></a></div>
 </div></header><nav class="nav" aria-label="Kierunki"><div class="nav-in"><a href="#sao-tome" style="--acc:var(--coral)"><i></i>São Tomé i Príncipe</a><a href="#reunion" style="--acc:var(--orange)"><i></i>Reunion</a><a href="#namibia" style="--acc:var(--pink)"><i></i>Namibia</a><a href="#madagaskar" style="--acc:var(--purple)"><i></i>Madagaskar</a><a href="#pnw" style="--acc:var(--blue)"><i></i>USA: Pacific Northwest</a><a href="#japonia" style="--acc:var(--cyan)"><i></i>Japonia</a><a href="#chiny" style="--acc:var(--teal)"><i></i>Chiny</a><a href="#kostaryka" style="--acc:var(--green)"><i></i>Kostaryka</a><a href="#indonezja" style="--acc:var(--coral)"><i></i>Indonezja</a><a href="#kanada" style="--acc:var(--orange)"><i></i>Kanada Zachodnia</a><a href="#ameryka-pld" style="--acc:var(--pink)"><i></i>Ameryka Południowa</a><a href="#azory" style="--acc:var(--purple)"><i></i>Azory</a><a href="#kenia" style="--acc:var(--blue)"><i></i>Kenia</a><a href="#kirgistan" style="--acc:var(--cyan)"><i></i>Kirgistan (+ Kazachstan)</a><a href="#uganda" style="--acc:var(--teal)"><i></i>Uganda (+ Rwanda)</a><a href="#owcze" style="--acc:var(--green)"><i></i>Wyspy Owcze</a><a href="#sokotra" style="--acc:var(--coral)"><i></i>Sokotra (Jemen)</a><a href="#podsumowanie" class="nav-sum">Podsumowanie</a></div></nav>
@@ -1129,6 +1138,16 @@ Ceny i sezonowość orientacyjne (grudzień 2026), do sprawdzenia przy rezerwacj
     if (ev.key === 'ArrowRight') show(cur + 1);
     if (ev.key === 'ArrowLeft') show(cur - 1);
   });
+})();
+
+// Przycisk powrotu na górę
+(function () {
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'totop'; b.setAttribute('aria-label', 'Wróć na górę'); b.textContent = '↑';
+  document.body.appendChild(b);
+  b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  function upd() { b.classList.toggle('show', window.scrollY > 600); }
+  window.addEventListener('scroll', upd, { passive: true }); upd();
 })();
 </script>
 </body></html>
