@@ -1035,6 +1035,7 @@ Ceny i sezonowość orientacyjne (grudzień 2026), do sprawdzenia przy rezerwacj
   if (!document.querySelector('.rc')) return;
   rows.forEach(function (box) {
     var rc = box.querySelector('.rc');
+    if (!rc) return;
     var p = box.querySelector('.rc-prev'), n = box.querySelector('.rc-next');
     function step(d) { rc.scrollBy({ left: d * rc.clientWidth * 0.8, behavior: 'smooth' }); }
     if (p) p.addEventListener('click', function () { step(-1); });
