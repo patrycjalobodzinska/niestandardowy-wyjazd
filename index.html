@@ -397,6 +397,16 @@ img{max-width:100%;display:block}
 .totop.show{opacity:.92;transform:none;pointer-events:auto}
 .totop:hover{opacity:1}
 @media (min-width:901px){.totop{width:50px;height:50px}}
+
+/* telefon: sekcje kart jako karuzele */
+@media (max-width:900px){
+ .pts,.ofs,.gd-g{display:flex;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;
+  margin-inline:calc(-1 * clamp(18px,3vw,28px));padding:2px clamp(18px,3vw,28px) 10px;scroll-padding-inline:clamp(18px,3vw,28px);scrollbar-width:none}
+ .pts::-webkit-scrollbar,.ofs::-webkit-scrollbar,.gd-g::-webkit-scrollbar{display:none}
+ .pts>*,.ofs>*{flex:none;width:82%;scroll-snap-align:start}
+ .gd-g>*{flex:none;width:86%;scroll-snap-align:start;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+ .pr,.ag,.gd{overflow:hidden}
+}
 </style></head><body>
 
 <header class="cover"><div class="wrap cover-in">
