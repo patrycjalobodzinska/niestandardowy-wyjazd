@@ -324,6 +324,17 @@ img{max-width:100%;display:block}
 .rt-o:hover .rt-p{transform:scale(1.1);background:rgb(0 0 0/.65)}
 .rt-o:hover{background:linear-gradient(180deg,rgb(0 0 0/.08),transparent 40%,rgb(0 0 0/.55))}
 .rt-v iframe{filter:brightness(1.22) saturate(1.12)}
+
+/* pełny ekran: strzałki przy rolce */
+.lb{--w:min(86vw,calc((100vh - 170px) * 9 / 16),380px)}
+.lb-prev{left:max(8px,calc(50% - var(--w) / 2 - 64px))}
+.lb-next{right:max(8px,calc(50% - var(--w) / 2 - 64px))}
+.lb-s{cursor:zoom-out}
+.lb-v,.lb-cap{cursor:auto}
+@media (max-width:600px){
+ .lb-prev{left:calc(50% - 56px);right:auto}
+ .lb-next{right:calc(50% - 56px);left:auto}
+}
 </style></head><body>
 
 <header class="cover"><div class="wrap cover-in">
@@ -969,6 +980,10 @@ Ceny i sezonowość orientacyjne (grudzień 2026), do sprawdzenia przy rezerwacj
   }
   function close() { lb.hidden = true; track.innerHTML = ''; document.documentElement.style.overflow = ''; if (last) last.focus(); }
   lb.querySelector('.lb-x').addEventListener('click', close);
+  lb.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (t === lb || t === track || (t.classList && (t.classList.contains('lb-s') || t.classList.contains('lb-top')))) close();
+  });
   lb.querySelector('.lb-prev').addEventListener('click', function () { show(cur - 1, true); });
   lb.querySelector('.lb-next').addEventListener('click', function () { show(cur + 1, true); });
   var t;
