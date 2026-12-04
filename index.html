@@ -2514,7 +2514,7 @@ Ceny i sezonowość orientacyjne (grudzień 2026), do sprawdzenia przy rezerwacj
   }
 
   // --- start: na telefonie sekcje poboczne zwinięte, na komputerze rozwinięte ---
-  if (MQ.matches) q('.part.pa[open], .sd[open]').forEach(function (d) { d.removeAttribute('open'); });
+  if (MQ.matches) q('.part.pa[open]:not([data-tab="Rolki"]), .sd[open]').forEach(function (d) { d.removeAttribute('open'); });
   route();
 })();
 
@@ -2527,6 +2527,18 @@ Ceny i sezonowość orientacyjne (grudzień 2026), do sprawdzenia przy rezerwacj
     es.forEach(function (en) { if (en.isIntersecting) { load(en.target); io.unobserve(en.target); } });
   }, { rootMargin: '300px 0px' });
   boxes.forEach(function (b) { io.observe(b); });
+  // Safari: obserwator nie zawsze reaguje na rozwinięcie <details> – ładuj też przy otwarciu sekcji
+  document.addEventListener('toggle', function (ev) {
+    var d = ev.target;
+    if (d.open && d.querySelectorAll) d.querySelectorAll('.reels').forEach(function (b) { load(b); io.unobserve(b); });
+  }, true);
+  window.addEventListener('hashchange', function () {
+    setTimeout(function () {
+      document.querySelectorAll('.view.cur .reels').forEach(function (b) {
+        var d = b.closest('details'); if (!d || d.open) { io.unobserve(b); io.observe(b); }
+      });
+    }, 50);
+  });
 })();
 </script>
 </body></html>
